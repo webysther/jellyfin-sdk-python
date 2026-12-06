@@ -205,7 +205,7 @@ class Items():
             Item: The item with the specified ID.
         """
         if isinstance(item_id, UUID):
-            item_id = item.hex
+            item_id = item_id.hex
         return self.search.add('ids', [item_id]).all.first
     
     def edit(self, item: Item | str | UUID, user: str | UUID = None) -> Item:
