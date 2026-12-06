@@ -1,5 +1,12 @@
 <h1 align="center">Jellyfin SDK for Python</h1>
 
+> **⚠️ Archived (December 2026).** This project is no longer maintained. It targets Jellyfin 10.10 and 10.11 only and has no bindings for Jellyfin 12.x.
+>
+> Alternatives:
+> - [jellyfin-apiclient-python](https://github.com/jellyfin/jellyfin-apiclient-python): official and actively maintained.
+> - [aiojellyfin](https://pypi.org/project/aiojellyfin/): async client.
+> - Typed bindings: save your server's OpenAPI spec (`https://<your-server>/api-docs/openapi.json`) as `specs/openapi_<version>.json` and run `./build.sh <version>` (requires `openapi-generator-cli`), using the templates in [`templates/`](templates/).
+
 ---
 
 <p align="center">
@@ -53,7 +60,7 @@ uv add jellyfin-sdk
 
 ### Drop-in replacement for [jellyfin-apiclient-python](https://github.com/jellyfin/jellyfin-apiclient-python)
 
-This library includes the old legacy client (which is almost unmaintained) to help with migration:
+This library includes the old legacy client to help with migration:
 
 ```sh
 pip uninstall jellyfin-apiclient-python
@@ -70,7 +77,7 @@ from jellyfin.legacy import JellyfinClient
 from jellyfin.legacy.api import API
 ```
 
-List of current problems in [legacy project](https://github.com/jellyfin/jellyfin-apiclient-python) already fixed here:
+Problems in the [legacy project](https://github.com/jellyfin/jellyfin-apiclient-python) fixed here (#69 and #70 have since been merged upstream, May 2026):
 
 - [Fixed missing exception when user id is missing#70](https://github.com/jellyfin/jellyfin-apiclient-python/pull/70)
 
@@ -371,9 +378,9 @@ api = jellyfin.api(
     os.getenv("API_KEY")
 )
 
-uuid = api.user.by_name('joshua').id
+uuid = api.users.by_name('joshua').id
 
-api.user.by_id(uuid).name
+api.users.by_id(uuid).name
 ```
 
 ### Get item by ID
@@ -494,7 +501,7 @@ For more detail look the [docs](https://webysther.github.io/jellyfin-sdk-python.
 
 - [SDK Reference](https://webysther.github.io/jellyfin-sdk-python.github.io/sdk/)
 - [Jellyfin API 10.10](https://webysther.github.io/jellyfin-sdk-python.github.io/api_10_10/) (Stable)
-- [Jellyfin API 10.11](https://webysther.github.io/jellyfin-sdk-python.github.io/api_10_11/) (Release Candidate)
+- [Jellyfin API 10.11](https://webysther.github.io/jellyfin-sdk-python.github.io/api_10_11/) (Stable)
 
 ### Supported Jellyfin Versions
 
